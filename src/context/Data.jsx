@@ -3,7 +3,8 @@ const Data= createContext();
 
 
 const initialData = { theme: localStorage.getItem("Theme") === null ? "light" :
-   localStorage.getItem("Theme") };
+  localStorage.getItem("Theme") 
+};
 const reducer = (state, action) => {
   switch (action.type) {
       case "CHANGE_THEME":
@@ -19,7 +20,7 @@ const [firstState, dispatch] = useReducer(reducer, initialData);
 
 
 const changeTheme = (newTheme) => {
-  localStorage.setItem("Theme",newTheme)
+  localStorage.setItem("Theme", newTheme)
 dispatch({ type: "CHANGE_THEME", newValue: newTheme });
 };
 return (
